@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Aqua Prawn Health Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🦐 Aqua Prawn Health Dashboard</h2>
+
+    <!-- ================= GUEST VIEW ================= -->
+    <div id="guestView">
+        <p>
+            Smart AI-powered disease prediction & aquaculture advisory platform.
+        </p>
+
+        <div class="card-grid">
+
+            <div class="card disease">
+                <i>🦠</i>
+                <h3>Disease Prediction</h3>
+                <p>Detect prawn diseases using AI</p>
+            </div>
+
+            <div class="card advisory locked">
+                <i>📊</i>
+                <h3>Farm Advisory</h3>
+                <p>Water & feed recommendations</p>
+                <span class="lock">🔒</span>
+            </div>
+
+            <div class="card expert locked">
+                <i>👨‍⚕️</i>
+                <h3>Expert Guidance</h3>
+                <p>Consult aquaculture experts</p>
+                <span class="lock">🔒</span>
+            </div>
+
+        </div>
+
+        <a href="login.html"><button>Login</button></a>
+        <a href="register.html"><button>Register</button></a>
+    </div>
+
+    <!-- ================= USER VIEW ================= -->
+    <div id="userView" style="display:none;">
+        <p>Welcome, <b id="username"></b> 👋</p>
+
+        <div class="card-grid">
+
+            <!-- FARMER -->
+            <div class="card disease farmer-only" onclick="location.href='predict.html'">
+                <i>🦠</i>
+                <h3>Disease Prediction</h3>
+                <p>Upload prawn image & pond details</p>
+            </div>
+
+            <div class="card advisory locked farmer-only">
+                <i>📊</i>
+                <h3>Farm Advisory</h3>
+                <p>Coming soon</p>
+                <span class="lock">⏳</span>
+            </div>
+
+            <div class="card expert locked farmer-only">
+                <i>👨‍⚕️</i>
+                <h3>Expert Guidance</h3>
+                <p>Coming soon</p>
+                <span class="lock">⏳</span>
+            </div>
+
+            <div class="card ai farmer-only" onclick="location.href='expert.html'">
+                <i>🤖</i>
+                <h3>Ask Aqua AI</h3>
+                <p>Instant AI suggestions</p>
+            </div>
+
+            <!-- ADMIN -->
+            <div class="card admin-only locked" style="display:none;">
+                <i>👥</i>
+                <h3>User Management</h3>
+                <p>Admin feature</p>
+                <span class="lock">🔒</span>
+            </div>
+
+            <div class="card ai admin-only" style="display:none;" onclick="location.href='expert.html'">
+                <i>🤖</i>
+                <h3>AI Assistant</h3>
+                <p>Advanced advisory system</p>
+            </div>
+
+        </div>
+
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    let user = localStorage.getItem("user");
+    let role = localStorage.getItem("role");
+
+    if (!user) {
+        document.getElementById("guestView").style.display = "block";
+        document.getElementById("userView").style.display = "none";
+        return;
+    }
+
+    document.getElementById("guestView").style.display = "none";
+    document.getElementById("userView").style.display = "block";
+    document.getElementById("username").innerText = user;
+
+    if (role === "admin") {
+        document.querySelectorAll(".admin-only").forEach(el => el.style.display = "block");
+        document.querySelectorAll(".farmer-only").forEach(el => el.style.display = "none");
+    }
+
+    if (role === "farmer") {
+        document.querySelectorAll(".farmer-only").forEach(el => el.style.display = "block");
+        document.querySelectorAll(".admin-only").forEach(el => el.style.display = "none");
+    }
+});
+</script>
+
+</body>
+</html>

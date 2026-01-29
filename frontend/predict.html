@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🦐 Disease Prediction</h2>
+
+    <div id="predictForm">
+
+        <label>Prawn Image</label>
+        <input type="file" id="image">
+
+        <label>Prawn Type</label>
+        <select id="prawnType">
+            <option value="">-- Select --</option>
+            <option value="Vannamei">Vannamei</option>
+            <option value="Tiger">Tiger</option>
+            <option value="Scampi">Scampi</option>
+        </select>
+
+        <label>Growing Days</label>
+        <select id="growingDays">
+            <option value="">-- Select --</option>
+            <option value="15">0 - 15 Days</option>
+            <option value="30">16 - 30 Days</option>
+            <option value="45">31 - 45 Days</option>
+            <option value="60">46 - 60 Days</option>
+            <option value="75">61 - 75 Days</option>
+            <option value="90">Above 75 Days</option>
+        </select>
+
+        <label>Salinity (ppt)</label>
+        <input type="number" id="salinity" step="0.1" placeholder="e.g. 12.5">
+
+        <button type="button" id="predictBtn">Predict Disease</button>
+
+    </div>
+
+    <div id="output" style="display:none;">
+        <h3>🔍 Prediction Result</h3>
+        <p><b>Disease:</b> <span id="disease"></span></p>
+        <p><b>Status:</b> <span id="status"></span></p>
+        <p><b>Recommendation:</b> <span id="recommendation"></span></p>
+    </div>
+</div>
+
+<script src="js/predict.js"></script>
+<script>
+  let user = JSON.parse(localStorage.getItem("user"));
+  if (!user) {
+      window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

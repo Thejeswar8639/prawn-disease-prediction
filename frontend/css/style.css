@@ -1,0 +1,152 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("../images/prawns-pond.jpg") center / cover no-repeat fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    max-width: 950px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* HEADINGS */
+h2 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+p {
+    opacity: 0.9;
+    margin-bottom: 22px;
+}
+
+/* GRID */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+/* CARD BASE */
+.card {
+    background: rgba(255,255,255,0.2);
+    padding: 22px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    position: relative;
+    animation: slideUp 0.6s ease both;
+}
+
+/* ICON */
+.card i {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* CARD HOVER */
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+    background: rgba(255,255,255,0.35);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+}
+
+/* CARD TYPES */
+.card.disease {
+    border-left: 6px solid #ff4d4d;
+}
+
+.card.advisory {
+    border-left: 6px solid #ffd166;
+}
+
+.card.expert {
+    border-left: 6px solid #06d6a0;
+}
+
+.card.ai {
+    border-left: 6px solid #4dabff;
+    background: linear-gradient(
+        135deg,
+        rgba(77,171,255,0.35),
+        rgba(0,114,255,0.35)
+    );
+}
+
+/* LOCKED CARDS */
+.locked {
+    filter: grayscale(40%);
+    opacity: 0.85;
+    cursor: not-allowed;
+}
+
+.lock {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 18px;
+}
+
+/* BUTTON */
+button {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    border: none;
+    padding: 14px 26px;
+    margin-top: 10px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 24px;
+    }
+
+    .container {
+        padding: 22px;
+    }
+}
